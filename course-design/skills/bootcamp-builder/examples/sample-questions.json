@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "Q-D01-001", "instructional_objective_id": "IO-1a", "bloom_level": "apply", "knowledge_type": "procedural", "purpose": "formative", "format": "mcq",
+      "stem": "Expenses are in cells B2 to B4. What should you enter in B5 so the total stays right when an expense changes?",
+      "options": ["=SUM(B2:B4)", "=SUM(B2:B5)", "The total, worked out on a calculator", "=B2+B4"], "key": "=SUM(B2:B4)",
+      "rationale": "The range covers exactly the three expenses, and the formula recalculates when any of them changes.",
+      "distractor_notes": { "=SUM(B2:B5)": "Includes its own cell, which creates a circular reference", "The total, worked out on a calculator": "Doesn't update", "=B2+B4": "Skips B3" },
+      "session": "D01", "segment": "D01-SG01"
+    },
+    {
+      "id": "Q-D02-001", "instructional_objective_id": "IO-2a", "bloom_level": "analyze", "knowledge_type": "conceptual", "purpose": "formative", "format": "mcq",
+      "stem": "You planned 100 dollars for printing and 800 for food. You spent 150 on printing and 960 on food. What explains most of the overspending?",
+      "options": ["Food, because it added 160 dollars", "Printing, because it rose 50 percent", "Both equally", "Neither, because both rose"], "key": "Food, because it added 160 dollars",
+      "rationale": "The total gap is 210 dollars. Food accounts for 160 of it, even though printing rose by a larger percentage.",
+      "distractor_notes": { "Printing, because it rose 50 percent": "Confuses percentage change with effect on the total" },
+      "session": "D02", "segment": "D02-SG01"
+    }
+  ]
+}

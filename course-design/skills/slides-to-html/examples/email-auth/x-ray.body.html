@@ -1,0 +1,158 @@
+<!-- Example deck body for direction "x-ray". Copy, then replace the scenes. -->
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="topbar">
+  <a class="brand" href="#hero">Your<b>Program</b> / Email security</a>
+  
+  <span class="spacer"></span>
+  <button class="tool" type="button" data-action="xray" aria-pressed="false"><span aria-hidden="true">⌖</span><span class="label">X-ray</span><kbd>X</kbd></button>
+  <button class="tool" type="button" data-action="notes" aria-pressed="false" hidden><span aria-hidden="true">✎</span><span class="label">Notes</span><kbd>N</kbd></button>
+  <button class="tool" type="button" data-action="theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="label">Light</span><kbd>T</kbd></button>
+  <button class="tool" type="button" data-action="present" aria-pressed="false"><span aria-hidden="true">▶</span><span class="label">Present</span><kbd>P</kbd></button>
+  <span class="progress-bar" aria-hidden="true"></span>
+</header>
+<aside class="notes-drawer" aria-label="Speaker notes" hidden><h2>Speaker notes</h2><div class="notes-body"></div></aside>
+<div class="present-hud" hidden><span class="count"></span><span><kbd>→</kbd> next <kbd>←</kbd> back <kbd>Esc</kbd> exit</span></div>
+<div class="ruler" aria-hidden="true"><span class="ruler-y">y 0</span></div>
+<main id="main">
+  <section class="scene hero" id="hero" aria-labelledby="h-hero">
+    <svg class="build-lines" aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <line x1="0" y1="120" x2="1000" y2="120"/><line x1="0" y1="470" x2="1000" y2="470"/>
+      <line x1="80" y1="0" x2="80" y2="600"/><line x1="620" y1="0" x2="620" y2="600"/>
+    </svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow build-3" data-xr="objective · Bloom's: Analyze">Security+ 4.5 · Email authentication</p>
+        <h1 id="h-hero" class="build-3" data-xr="h1 · the question this lesson answers">Who <em>really</em> sent this email?</h1>
+        <p class="lead build-4">The From line is just text anyone can type. Three DNS-published checks let a receiving server decide whether to believe it. You'll learn to read them, break them, and spot where they stop helping.</p>
+        <p class="build-4 hint"><kbd>X</kbd> toggles X-ray: it exposes what's underneath any message on this page.</p>
+      </div>
+      <nav class="index build-4" aria-label="Lesson chapters">
+        <p class="index-head"><span>S4.5</span><span>~25 min</span></p>
+        <ol>
+          <li><a href="#anatomy"><span class="n">01</span><span class="t">Anatomy of a message</span><span class="m">04:00</span></a></li>
+          <li><a href="#checks"><span class="n">02</span><span class="t">Three checks, one question</span><span class="m">06:00</span></a></li>
+          <li><a href="#lab"><span class="n">03</span><span class="t">Lab: break DMARC</span><span class="m">05:00</span></a></li>
+          <li><a href="#check"><span class="n">04</span><span class="t">Check yourself</span><span class="m">03:00</span></a></li>
+          <li><a href="#scenario"><span class="n">05</span><span class="t">Scenario: the Friday favor</span><span class="m">05:00</span></a></li>
+          <li><a href="#recap"><span class="n">06</span><span class="t">Exit ticket</span><span class="m">02:00</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="scene" id="anatomy" aria-labelledby="h-anatomy">
+    <aside class="notes"><p>Hold up a real envelope if you have one. Ask: "Who has ever gotten mail addressed to the previous tenant?" Then land the point: the envelope and the letterhead are separate.</p><p>Timing: 4 min. Don't explain SPF yet.</p></aside>
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">01 · Anatomy of a message</p>
+        <h2 id="h-anatomy">An email has two return addresses.</h2>
+        <p data-step="1">Think of a paper letter. The <strong>envelope</strong> carries the address the post office uses for bounces. The <strong>letterhead</strong> inside is what the reader actually sees.</p>
+        <p data-step="2">Email works the same way. The envelope sender (<code>MAIL FROM</code>) and the visible <code>From:</code> header can be completely different domains, and nothing in plain SMTP stops that.</p>
+        <p data-step="3">That gap is the whole spoofing problem. Turn on X-ray to see which part each check looks at.</p>
+        <button class="btn ghost" type="button" data-step="3" data-action="xray-inline">Turn on X-ray</button>
+      </div>
+      <figure class="msg" aria-label="Email headers of a suspicious message">
+        <div class="msg-row" data-step="1"><span class="k">Return-Path</span><span class="v">&lt;bounce@mailer.badguy.example&gt;</span><span class="xr-note">Envelope sender · SPF checks this domain</span></div>
+        <div class="msg-row" data-step="2"><span class="k">DKIM-Signature</span><span class="v">d=badguy.example; s=k1; b=Mz9f…</span><span class="xr-note">d= is the signing domain · DKIM verifies this</span></div>
+        <div class="msg-row hot" data-step="2"><span class="k">From</span><span class="v">Payroll &lt;payroll@acme-corp.example&gt;</span><span class="xr-note">What the user sees · DMARC protects this, via alignment</span></div>
+        <div class="msg-row" data-step="3"><span class="k">Subject</span><span class="v">Action required: update direct deposit</span><span class="xr-note">Pressure + money = social engineering tell</span></div>
+        <figcaption class="muted">Headers trimmed for teaching. Real ones run 40+ lines.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scene" id="checks" aria-labelledby="h-checks">
+    <div class="wrap">
+      <p class="eyebrow">02 · Three checks, one question</p>
+      <h2 id="h-checks">Each check answers part of <em>"should I believe the From line?"</em></h2>
+      <div class="cols">
+        <article class="spec" data-step="1" data-xr="DNS TXT · v=spf1">
+          <p class="spec-n">SPF</p><h3>Is this server allowed to send?</h3>
+          <p>The domain lists its approved sending servers in DNS. Like a company telling the post office which depots its trucks come from.</p>
+          <p class="spec-foot">Checks: envelope domain</p>
+        </article>
+        <article class="spec" data-step="2" data-xr="DNS TXT · selector._domainkey">
+          <p class="spec-n">DKIM</p><h3>Was the message sealed and untouched?</h3>
+          <p>The sender signs the message with a private key; the public key lives in DNS. The wax seal on the letter: break it and everyone can tell.</p>
+          <p class="spec-foot">Checks: the d= signing domain</p>
+        </article>
+        <article class="spec accent" data-step="3" data-xr="DNS TXT · _dmarc · p=">
+          <p class="spec-n">DMARC</p><h3>Do they match the letterhead, and if not, what now?</h3>
+          <p>DMARC demands that the depot or the seal belongs to the same domain as the visible From. That's <strong>alignment</strong>. Then it tells receivers what to do on failure: none, quarantine, or reject.</p>
+          <p class="spec-foot">Checks: alignment with From</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="lab" aria-labelledby="h-lab">
+    <aside class="notes"><p>Pairs: one drives, one predicts before each change. The two ways through are p=none, and any aligned pass. Debrief the "pass but not aligned" trap: it is the most-missed exam item.</p></aside>
+    <div class="wrap">
+      <p class="eyebrow">03 · Lab</p>
+      <h2 id="h-lab">Break DMARC on purpose.</h2>
+      <p class="muted" data-step="1">Flip the settings. Find two different ways the attacker's message gets through, then lock it down.</p>
+      <p class="companion" data-step="1">Self-paced? Start from the defaults: SPF passes for the attacker's own domain, so it isn't aligned. Set the policy to reject, then try making SPF aligned to see what changes.</p>
+      <div data-step="2">
+<div class="sim" data-component="dmarc-sim">
+  <form class="sim-panel" aria-label="Simulation controls" onsubmit="return false">
+    <p class="eyebrow">Inbound message · From: payroll@acme-corp.example</p>
+    <fieldset class="seg"><legend>SPF result</legend><div class="opts"><label><input type="radio" name="spf" value="pass" checked><span>pass</span></label><label><input type="radio" name="spf" value="fail"><span>fail</span></label></div></fieldset>
+    <fieldset class="seg"><legend>SPF domain matches From?</legend><div class="opts"><label><input type="radio" name="spf-align" value="yes"><span>aligned</span></label><label><input type="radio" name="spf-align" value="no" checked><span>not aligned</span></label></div></fieldset>
+    <fieldset class="seg"><legend>DKIM signature</legend><div class="opts"><label><input type="radio" name="dkim" value="pass"><span>valid</span></label><label><input type="radio" name="dkim" value="fail" checked><span>broken / missing</span></label></div></fieldset>
+    <fieldset class="seg"><legend>DKIM d= matches From?</legend><div class="opts"><label><input type="radio" name="dkim-align" value="yes" checked><span>aligned</span></label><label><input type="radio" name="dkim-align" value="no"><span>not aligned</span></label></div></fieldset>
+    <fieldset class="seg"><legend>acme-corp.example DMARC policy</legend><div class="opts"><label><input type="radio" name="policy" value="none" checked><span>p=none</span></label><label><input type="radio" name="policy" value="quarantine"><span>p=quarantine</span></label><label><input type="radio" name="policy" value="reject"><span>p=reject</span></label></div></fieldset>
+  </form>
+  <div class="sim-panel sim-out" aria-live="polite">
+    <p class="eyebrow">Receiving mail server verdict</p>
+    <div class="verdict-row" data-row="spf"><span>SPF counts toward DMARC</span><span class="val"></span></div>
+    <div class="verdict-row" data-row="dkim"><span>DKIM counts toward DMARC</span><span class="val"></span></div>
+    <div class="verdict-row" data-row="dmarc"><span>DMARC</span><span class="val"></span></div>
+    <div class="sim-action"><strong data-out="title"></strong><p class="sim-why" data-out="why"></p></div>
+  </div>
+</div></div>
+    </div>
+  </section>
+
+  <section class="scene" id="check" aria-labelledby="h-check">
+    <div class="wrap">
+      <p class="eyebrow">04 · Check yourself</p>
+      <h2 id="h-check">Predict the verdict.</h2>
+      <div data-step="1">
+<form class="check" data-component="check">
+  <fieldset>
+    <legend>A phishing email passes SPF for <code>mailer.badguy.example</code>, has no DKIM signature, and shows <code>From: payroll@acme-corp.example</code>. Acme publishes <code>p=reject</code>. What happens?</legend>
+    <label class="choice"><input type="radio" name="q1" value="a" data-feedback="SPF passed, but for the attacker's domain. It isn't aligned with acme-corp.example, so it doesn't count."><span>It's delivered, because SPF passed.</span></label>
+    <label class="choice"><input type="radio" name="q1" value="b" data-correct data-feedback="Neither check passes in alignment with acme-corp.example, so DMARC fails, and p=reject tells the receiver to refuse it."><span>It's rejected, because DMARC fails with no aligned pass.</span></label>
+    <label class="choice"><input type="radio" name="q1" value="c" data-feedback="Quarantine is what p=quarantine asks for. This domain published p=reject."><span>It goes to the spam folder.</span></label>
+    <label class="choice"><input type="radio" name="q1" value="d" data-feedback="DMARC needs one aligned pass, not two. A missing DKIM alone wouldn't sink a message that had an aligned SPF pass."><span>It's rejected, because DMARC requires both SPF and DKIM to pass.</span></label>
+  </fieldset>
+  <div class="check-actions"><button class="btn" type="submit">Check answer</button><button class="btn ghost" type="reset">Reset</button></div>
+  <p class="feedback" role="status" aria-live="polite"></p>
+</form></div>
+    </div>
+  </section>
+
+  <section class="scene" id="scenario" aria-labelledby="h-scn">
+    <div class="wrap">
+      <p class="eyebrow">05 · Scenario</p>
+      <h2 id="h-scn">The Friday favor.</h2>
+      <p class="muted" data-step="1">Every choice changes what happens next. There's more than one ending.</p>
+      <div data-step="2"><div class="scenario" data-component="scenario"><ol class="scn-path" aria-label="Your path so far"></ol><div class="scn-stage" aria-live="polite"></div><script type="application/json">{"start": "s0", "nodes": {"s0": {"text": "Friday, 4:52 pm. An email from \"Dana Ruiz, CFO\" lands in your inbox: she needs five $200 gift cards for a client event tonight, she's stuck in meetings, reply by email only.", "evidence": "From: Dana Ruiz <dana.ruiz@acrne-corp.example>\nReply-To: dana.cfo.office@freemail.example\nSubject: Quick favor - urgent", "choices": [{"label": "Buy the cards and email Dana the codes.", "short": "bought cards", "tone": "bad", "to": "bad"}, {"label": "Reply and ask Dana to confirm it's really her.", "short": "replied", "to": "reply"}, {"label": "Look closer at the sender before doing anything.", "short": "inspected", "tone": "good", "to": "inspect"}]}, "reply": {"text": "Your reply goes to the Reply-To address, not Dana. Two minutes later: \"Yes it's me!! Need them in 20 min please.\" You just confirmed to the attacker that you're engaged.", "choices": [{"label": "Buy the cards now, she confirmed.", "short": "bought cards", "tone": "bad", "to": "bad"}, {"label": "Call Dana on the number in the company directory.", "short": "called Dana", "tone": "good", "to": "inspect"}]}, "inspect": {"text": "Look at the domain: acrne-corp.example, with \"r n\" posing as \"m\". The attacker owns that lookalike domain, so it can pass SPF, DKIM and DMARC perfectly. DMARC only protects the exact domain acme-corp.example. Your eyes are the last control.", "evidence": "Authentication-Results: spf=pass smtp.mailfrom=acrne-corp.example;\n  dkim=pass header.d=acrne-corp.example; dmarc=pass header.from=acrne-corp.example", "choices": [{"label": "Report it with the Report Phish button.", "short": "reported", "tone": "good", "to": "good"}, {"label": "Delete it and get back to work.", "short": "deleted", "to": "ok"}]}, "bad": {"end": true, "tone": "bad", "title": "$1,000 gone, no way back.", "text": "Gift-card codes are spent within minutes and can't be recovered. The attacker used urgency, authority, and an off-channel reply to skip every technical control. Debrief: what was the first moment you could have paused?"}, "ok": {"end": true, "tone": "ok", "title": "You're safe. Your coworkers may not be.", "text": "The same email went to 30 people. Deleting protects only you; reporting lets the security team block acrne-corp.example for everyone and pull the message from other inboxes."}, "good": {"end": true, "tone": "good", "title": "Caught, reported, contained.", "text": "Security blocks the lookalike domain and removes the message from 30 inboxes. Takeaway: a DMARC pass proves the email really came from the domain shown, not that the domain is the one you trust."}}}</script></div></div>
+    </div>
+  </section>
+
+  <section class="scene" id="recap" aria-labelledby="h-recap">
+    <div class="wrap">
+      <p class="eyebrow">06 · Exit ticket</p>
+      <h2 id="h-recap">Three things to keep.</h2>
+      <ol class="recap">
+        <li data-step="1"><span class="n">01</span>SPF checks the server, DKIM checks the seal, DMARC checks that either one <strong>aligns with the From line</strong>.</li>
+        <li data-step="2"><span class="n">02</span><code>p=none</code> is monitoring, not protection. Move to quarantine, then reject.</li>
+        <li data-step="3"><span class="n">03</span>DMARC can't stop lookalike domains. Training and reporting cover that gap.</li>
+      </ol>
+      <p data-step="4" class="ticket">On a sticky note: <em>why can a phishing email pass DMARC and still be malicious?</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="credits"><p><strong>Design direction: X-Ray.</strong> Built from these Muzli references (ideas only, no layouts or images copied):</p><ul><li><a href="https://metic.studio/en">metic. — Take a Closer Look</a>, metic. (me.muz.li/metic-studio): the X-ray mode that exposes what's behind every element, and a hero that builds itself from lines to grid to type</li><li><a href="https://mindsparklemag.com/designs/grids-returns-as-an-interactive-lesson-in-composition-and-visual-tension">Grids returns as an interactive lesson</a>, via Mindsparkle Mag: the numbered episode index on heavy rules, with run times</li></ul><p>Fonts: Fraunces, IBM Plex Sans, JetBrains Mono (SIL Open Font License), embedded.</p></footer>

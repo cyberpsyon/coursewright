@@ -1,0 +1,14 @@
+{
+  "name": "coursewright",
+  "description": "Five skills for fixing, checking and building Canvas courses.",
+  "owner": {
+    "name": "Ben Mickens"
+  },
+  "plugins": [
+    {
+      "name": "course-design",
+      "source": "./course-design",
+      "description": "Fix, proofread, design, build and convert courses."
+    }
+  ]
+}

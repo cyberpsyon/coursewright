@@ -1,0 +1,9 @@
+{
+  "name": "course-design",
+  "version": "1.1.2",
+  "description": "Fix, proofread, design, build and convert courses.",
+  "author": {
+    "name": "Ben Mickens"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+tools/private-words.txt
+course_content_bundle*.json
+canvas_bundle*.json
+proofread_work/
+canvas_live_*.json
+a11y_backup.json
+*.imscc
+.preview.html

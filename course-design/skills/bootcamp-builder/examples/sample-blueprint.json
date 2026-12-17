@@ -1,0 +1,92 @@
+{
+  "format": "presentation-blueprint/1.0",
+  "course": {
+    "id": "sample-budget-workshop",
+    "title": "Spreadsheet Budgeting Workshop",
+    "version": "1.0.0",
+    "language": "en",
+    "audience": { "baseline": "beginners", "prerequisites": ["opening and saving files"], "notes": "Made-up sample course for testing and reference" },
+    "delivery": { "mode": "instructor-led", "platform": "none", "async_review": true },
+    "accessibility_target": "WCAG 2.2 AA (legal floor WCAG 2.1 AA)"
+  },
+  "objectives": [
+    { "id": "IO-1a", "text": "Enter formulas that total income and expenses.", "bloom": "apply", "knowledge_type": "procedural", "mlo_ids": ["MLO-1.1"], "evidence": ["ACT-D01-SG01-1", "Q-D01-001"] },
+    { "id": "IO-2a", "text": "Compare planned and actual spending to find the main cause of a budget gap.", "bloom": "analyze", "knowledge_type": "conceptual", "mlo_ids": ["MLO-2.1"], "prerequisites": ["IO-1a"], "evidence": ["ACT-D02-SG01-1", "Q-D02-001"] }
+  ],
+  "sessions": [
+    {
+      "id": "D01", "title": "Day 1: Building the Budget", "theme": "Building the Budget", "duration_min": 120, "deliverable": "presentations/day-01",
+      "segments": [
+        {
+          "id": "D01-SG01", "title": "Totals that update themselves", "objective_ids": ["IO-1a"], "duration_min": 25,
+          "load_plan": { "intrinsic_strategy": "pre-teach cell references; worked example, then completion problem", "risks": ["split attention between sheet and instructions"] },
+          "activities": [ { "id": "ACT-D01-SG01-1", "type": "guided-practice", "objective_ids": ["IO-1a"], "description": "Finish a half-built monthly budget." } ],
+          "slides": [
+            {
+              "id": "D01-SG01-SL01", "type": "worked-example", "title": "Add up a column once, then let it update", "objective_ids": ["IO-1a"],
+              "purpose": "Learners see why a formula beats typing the total.",
+              "anchor": { "points": ["Start with =", "Point to cells", "Change a value, watch the total"] },
+              "visual": { "kind": "annotated-screenshot", "description": "Budget sheet with the formula cell marked", "alt": "Spreadsheet with three expenses in cells B2 to B4 and a total in B5 made with the SUM function." },
+              "notes": { "script": "Watch the total when I change the rent.", "transition": "Your turn: finish this one.", "watch_for": "Typing the total instead of a formula" },
+              "learner_companion": "A formula recalculates whenever the cells it points to change. A typed number doesn't.",
+              "misconceptions": ["Typing the answer is the same as using a formula"], "duration_min": 5
+            },
+            { "id": "D01-SG01-SL02", "type": "knowledge-check", "title": "Check: which total stays correct?", "objective_ids": ["IO-1a"], "question_ids": ["Q-D01-001"], "anchor": { "points": [] }, "duration_min": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02", "title": "Day 2: Explaining the Gap", "theme": "Explaining the Gap", "duration_min": 120, "deliverable": "presentations/day-02",
+      "segments": [
+        {
+          "id": "D02-SG01", "title": "Planned against actual", "objective_ids": ["IO-2a"], "duration_min": 30,
+          "load_plan": { "intrinsic_strategy": "simplify conditions: three categories first, then ten", "risks": ["too many categories at once"] },
+          "activities": [ { "id": "ACT-D02-SG01-1", "type": "scenario", "objective_ids": ["IO-2a"], "description": "Find what pushed a club over budget and defend the answer." } ],
+          "slides": [
+            {
+              "id": "D02-SG01-SL01", "type": "comparison", "title": "The biggest percentage isn't always the biggest problem", "objective_ids": ["IO-2a"],
+              "purpose": "Learners separate size of the gap from percentage change.",
+              "anchor": { "points": ["Difference in dollars", "Difference in percent", "Which one moved the total?"] },
+              "visual": { "kind": "comparison-table", "description": "Two categories, planned and actual", "alt": "Table: supplies planned 20 dollars, actual 40. Venue planned 500, actual 620. Venue adds 120 dollars to the gap; supplies adds 20." },
+              "notes": { "script": "Supplies doubled. Is that why we're over?", "watch_for": "Choosing the largest percentage automatically" },
+              "learner_companion": "Supplies doubled but added only 20 dollars. The venue rose 24 percent and added 120 dollars, so it explains most of the gap.",
+              "explanation": { "strategy": "comparison", "self_explanation_prompts": [ { "prompt": "Why does the venue matter more here?", "model_answer": "It added 120 of the 140 dollars over budget." } ] },
+              "duration_min": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "course_design": {
+    "key_details": { "modality": "instructor-led", "length": "2 days x 2 h", "credits_or_hours": "4 contact h", "prerequisites": "opening and saving files" },
+    "learner_analysis": "planning/course-plan.md#learners",
+    "vision": "Learners can build a working budget alone and explain where the money went.",
+    "clos": [ { "id": "CLO-1", "text": "Build a budget spreadsheet and explain the main cause of any gap between planned and actual spending.", "bloom": "analyze" } ],
+    "modules": [
+      {
+        "id": "M01", "session_id": "D01", "title": "Day 1 | Building the Budget", "duration": "2 h",
+        "intro": "A club treasurer retypes every total by hand, and one of them is wrong.",
+        "mlos": [ { "id": "MLO-1.1", "text": "Build a budget sheet whose totals update automatically.", "clo_ids": ["CLO-1"], "bloom": "apply" } ],
+        "materials": [ { "id": "MAT-D01-1", "title": "Starter budget file", "required": true, "use": "during", "purpose": "Used in the guided practice", "mlo_ids": ["MLO-1.1"], "source": "created", "license": "own" } ],
+        "technology": [ { "name": "Any spreadsheet app", "role": "subject", "support": "instructor", "alternative": "free web spreadsheet" } ],
+        "workload": { "contact_h": 2, "independent_h": 0.5, "assumptions": "one practice sheet of about 30 minutes" },
+        "summary": "Formulas point to cells, so totals stay right when values change.", "next_steps": "Before Day 2: enter one month of sample expenses."
+      },
+      {
+        "id": "M02", "session_id": "D02", "title": "Day 2 | Explaining the Gap", "duration": "2 h",
+        "intro": "The club is 140 dollars over. Who or what is responsible?",
+        "mlos": [ { "id": "MLO-2.1", "text": "Determine which category explains most of a budget gap.", "clo_ids": ["CLO-1"], "bloom": "analyze" } ],
+        "materials": [ { "id": "MAT-D02-1", "title": "Club spending case", "required": true, "use": "during", "purpose": "Data for the scenario", "mlo_ids": ["MLO-2.1"], "source": "created", "license": "own" } ],
+        "technology": [ { "name": "Any spreadsheet app", "role": "subject", "support": "instructor", "alternative": "printed table" } ],
+        "workload": { "contact_h": 2, "independent_h": 1, "assumptions": "final budget report of about 60 minutes" },
+        "summary": "Compare dollars and percent before naming a cause.", "next_steps": "Submit the budget report."
+      }
+    ],
+    "assessments": [
+      { "id": "FORM-D01", "type": "formative", "title": "Day 1 check", "module_id": "M01", "clo_ids": ["CLO-1"], "question_ids": ["Q-D01-001"] },
+      { "id": "SUM-1", "type": "summative", "title": "Budget and one-page explanation", "module_id": "M02", "clo_ids": ["CLO-1"], "bloom": "analyze" }
+    ]
+  }
+}

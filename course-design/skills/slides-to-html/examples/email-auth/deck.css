@@ -1,0 +1,20 @@
+/* Deck-specific CSS for the email-authentication example: the Signal Map stage states.
+   Each data-state value on the stage drives one picture of the path. */
+.n-sender circle{stroke:var(--danger)}
+.n-mx circle{stroke:var(--accent)}
+.rec,.envelope text{font:600 14px var(--font-mono);text-anchor:middle;opacity:0;transition:opacity .4s}
+.envelope text{fill:var(--ink)} .env-b{fill:var(--accent)!important}
+.r-spf{fill:var(--accent)} .r-dkim{fill:var(--danger-text)} .r-dmarc{fill:var(--warn)}
+.packet{transform:translate(90px,80px)}
+[data-state="send"] .packet{transform:translate(175px,180px)}
+[data-state="send"] .ln-in,[data-state="envelope"] .ln-in{stroke:var(--accent);stroke-dasharray:4 8;animation:flow 2s linear infinite}
+[data-state="envelope"] .packet,[data-state="spf"] .packet,[data-state="dkim"] .packet,[data-state="dmarc"] .packet{transform:translate(265px,285px)}
+[data-state="envelope"] .envelope text{opacity:1}
+[data-state="spf"] .ln-dns,[data-state="dkim"] .ln-dns,[data-state="dmarc"] .ln-dns{stroke:var(--accent);stroke-dasharray:4 8;animation:flow 1.6s linear infinite}
+[data-state="spf"] .n-dns circle,[data-state="dkim"] .n-dns circle,[data-state="dmarc"] .n-dns circle{stroke:var(--accent);fill:var(--accent-soft)}
+[data-state="spf"] .r-spf,[data-state="dkim"] .r-dkim,[data-state="dmarc"] .r-dmarc{opacity:1}
+[data-state="dmarc"] .packet{fill:var(--warn);filter:drop-shadow(0 0 6px var(--warn))}
+[data-state="verdict"] .packet{transform:translate(410px,482px);fill:var(--danger);filter:drop-shadow(0 0 6px var(--danger))}
+[data-state="verdict"] .ln-reject{stroke:var(--danger)}
+[data-state="verdict"] .n-reject rect{stroke:var(--danger);fill:var(--danger-soft)}
+@media (prefers-reduced-motion:reduce){[data-state] .ln{animation:none!important}}

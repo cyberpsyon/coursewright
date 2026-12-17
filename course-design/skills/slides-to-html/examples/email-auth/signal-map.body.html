@@ -1,0 +1,166 @@
+<!-- Example deck body for direction "signal-map". Copy, then replace the scenes. -->
+<a class="skip" href="#main">Skip to lesson</a>
+<header class="topbar">
+  <a class="brand" href="#hero">Your<b>Program</b> / Email security</a>
+  <ol class="constellation" aria-label="Lesson progress"></ol>
+  <span class="spacer"></span>
+  
+  <button class="tool" type="button" data-action="notes" aria-pressed="false" hidden><span aria-hidden="true">✎</span><span class="label">Notes</span><kbd>N</kbd></button>
+  <button class="tool" type="button" data-action="theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="label">Light</span><kbd>T</kbd></button>
+  <button class="tool" type="button" data-action="present" aria-pressed="false"><span aria-hidden="true">▶</span><span class="label">Present</span><kbd>P</kbd></button>
+  <span class="progress-bar" aria-hidden="true"></span>
+</header>
+<aside class="notes-drawer" aria-label="Speaker notes" hidden><h2>Speaker notes</h2><div class="notes-body"></div></aside>
+<div class="present-hud" hidden><span class="count"></span><span><kbd>→</kbd> next <kbd>←</kbd> back <kbd>Esc</kbd> exit</span></div>
+<main id="main">
+  <section class="scene hero" id="hero" aria-labelledby="h-hero">
+    <div class="halftone" aria-hidden="true"></div>
+    <svg class="traffic" aria-hidden="true" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+      <path d="M-20 420 C 180 300, 320 460, 520 300 S 760 160, 840 200"/>
+      <path d="M-20 140 C 160 220, 300 80, 480 180 S 700 340, 840 300"/>
+      <path d="M120 -20 C 200 160, 380 200, 420 520"/>
+    </svg>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Security+ 4.5 · Email authentication</p>
+      <h1 id="h-hero">Who really sent<br>this email?</h1>
+      <p class="lead">Follow one spoofed message from the attacker's server to your inbox, and watch three DNS checks decide its fate.</p>
+      <a class="btn" href="#journey">Follow the message ↓</a>
+    </div>
+  </section>
+
+  <section class="scene story" id="journey" aria-labelledby="h-journey">
+    <aside class="notes"><p>Hold up a real envelope if you have one. Ask: "Who has ever gotten mail addressed to the previous tenant?" Then land the point: the envelope and the letterhead are separate.</p><p>Timing: 4 min. Don't explain SPF yet.</p></aside>
+    <div class="story-grid">
+      <figure class="story-stage" data-stage data-state="send" aria-label="Diagram of the message path: sender, receiving server, DNS, and three outcomes">
+        <svg viewBox="0 0 520 560" role="img" aria-labelledby="stage-desc">
+          <desc id="stage-desc">A message travels from mailer.badguy.example to your receiving mail server, which looks up records in DNS and then delivers, quarantines, or rejects it.</desc>
+          <g class="links">
+            <path class="ln ln-in" d="M100 92 L250 270"/>
+            <path class="ln ln-dns" d="M280 262 L420 128"/>
+            <path class="ln ln-inbox" d="M250 300 L120 462"/>
+            <path class="ln ln-spam" d="M265 304 L265 462"/>
+            <path class="ln ln-reject" d="M280 300 L410 462"/>
+          </g>
+          <g class="node n-sender"><circle cx="90" cy="80" r="26"/><text x="90" y="40">mailer.badguy.example</text><text class="sub" x="90" y="22">attacker</text></g>
+          <g class="node n-mx"><circle cx="265" cy="285" r="32"/><text class="lab-r" x="308" y="290">your mail server</text></g>
+          <g class="node n-dns"><circle cx="430" cy="110" r="26"/><text class="lab-r" x="464" y="115">DNS</text></g>
+          <g class="node n-inbox out"><rect x="72" y="462" width="96" height="40" rx="6"/><text x="120" y="487">inbox</text></g>
+          <g class="node n-spam out"><rect x="217" y="462" width="96" height="40" rx="6"/><text x="265" y="487">spam</text></g>
+          <g class="node n-reject out"><rect x="362" y="462" width="96" height="40" rx="6"/><text x="410" y="487">reject</text></g>
+          <g class="records">
+            <text class="rec r-spf" x="410" y="58">v=spf1 … badguy.example ✓</text>
+            <text class="rec r-dkim" x="410" y="58">no DKIM sig for acme ✗</text>
+            <text class="rec r-dmarc" x="410" y="58">_dmarc.acme: p=reject</text>
+          </g>
+          <g class="envelope" transform="translate(265 360)">
+            <text class="env-a" x="0" y="0">envelope: badguy.example</text>
+            <text class="env-b" x="0" y="22">From: acme-corp.example</text>
+          </g>
+          <circle class="packet" r="9" cx="0" cy="0"/>
+        </svg>
+        <figcaption class="stage-caption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="story-steps">
+        <header class="story-head">
+          <p class="eyebrow">01 · Follow the message</p>
+          <h2 id="h-journey">One message, three checks.</h2>
+        </header>
+        <article class="story-step" data-step="1" data-state="send" data-caption="Message leaves the attacker's server">
+          <h3>It leaves the attacker's server.</h3>
+          <p>Plain SMTP lets any server claim to be anyone. This one is about to say it's <code>payroll@acme-corp.example</code>.</p>
+        </article>
+        <article class="story-step" data-step="2" data-state="envelope" data-caption="Two return addresses: envelope vs From">
+          <h3>It carries two return addresses.</h3>
+          <p>Like a letter: the <strong>envelope</strong> sender (<code>MAIL FROM</code>) is for the post office; the <strong>letterhead</strong> (<code>From:</code>) is what your user sees. They don't have to match. That's the spoofing gap.</p>
+        </article>
+        <article class="story-step" data-step="3" data-state="spf" data-caption="SPF: is this server an approved depot?">
+          <h3>SPF: is this server allowed to send?</h3>
+          <p>Your server asks DNS which servers may send for the <em>envelope</em> domain. badguy.example approves its own server, so SPF passes, for the wrong domain.</p>
+        </article>
+        <article class="story-step" data-step="4" data-state="dkim" data-caption="DKIM: is there a valid wax seal?">
+          <h3>DKIM: is the seal intact?</h3>
+          <p>A DKIM signature is a wax seal checked against a public key in DNS. This message has no seal from acme-corp.example.</p>
+        </article>
+        <article class="story-step" data-step="5" data-state="dmarc" data-caption="DMARC: does either check match the From line?">
+          <h3>DMARC: does anything match the letterhead?</h3>
+          <p>DMARC needs SPF or DKIM to pass <strong>for the same domain as the From line</strong>. That's alignment. Here, neither does, and Acme published <code>p=reject</code>.</p>
+        </article>
+        <article class="story-step" data-step="6" data-state="verdict" data-caption="Verdict: rejected at the gateway">
+          <h3>Rejected before any human sees it.</h3>
+          <p>The policy tells the receiver what to do on failure: <code>none</code> (just report), <code>quarantine</code> (spam), or <code>reject</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="lab" aria-labelledby="h-lab">
+    <aside class="notes"><p>Pairs: one drives, one predicts before each change. The two ways through are p=none, and any aligned pass. Debrief the "pass but not aligned" trap: it is the most-missed exam item.</p></aside>
+    <div class="wrap">
+      <p class="eyebrow">02 · Lab</p>
+      <h2 id="h-lab">Now you route the traffic.</h2>
+      <p class="muted" data-step="1">Change the signals. Find two ways the spoofed message reaches the inbox, then shut both down.</p>
+      <p class="companion" data-step="1">Self-paced? Start from the defaults: SPF passes for the attacker's own domain, so it isn't aligned. Set the policy to reject, then try making SPF aligned to see what changes.</p>
+      <div data-step="2">
+<div class="sim" data-component="dmarc-sim">
+  <form class="sim-panel" aria-label="Simulation controls" onsubmit="return false">
+    <p class="eyebrow">Inbound message · From: payroll@acme-corp.example</p>
+    <fieldset class="seg"><legend>SPF result</legend><div class="opts"><label><input type="radio" name="spf" value="pass" checked><span>pass</span></label><label><input type="radio" name="spf" value="fail"><span>fail</span></label></div></fieldset>
+    <fieldset class="seg"><legend>SPF domain matches From?</legend><div class="opts"><label><input type="radio" name="spf-align" value="yes"><span>aligned</span></label><label><input type="radio" name="spf-align" value="no" checked><span>not aligned</span></label></div></fieldset>
+    <fieldset class="seg"><legend>DKIM signature</legend><div class="opts"><label><input type="radio" name="dkim" value="pass"><span>valid</span></label><label><input type="radio" name="dkim" value="fail" checked><span>broken / missing</span></label></div></fieldset>
+    <fieldset class="seg"><legend>DKIM d= matches From?</legend><div class="opts"><label><input type="radio" name="dkim-align" value="yes" checked><span>aligned</span></label><label><input type="radio" name="dkim-align" value="no"><span>not aligned</span></label></div></fieldset>
+    <fieldset class="seg"><legend>acme-corp.example DMARC policy</legend><div class="opts"><label><input type="radio" name="policy" value="none" checked><span>p=none</span></label><label><input type="radio" name="policy" value="quarantine"><span>p=quarantine</span></label><label><input type="radio" name="policy" value="reject"><span>p=reject</span></label></div></fieldset>
+  </form>
+  <div class="sim-panel sim-out" aria-live="polite">
+    <p class="eyebrow">Receiving mail server verdict</p>
+    <div class="verdict-row" data-row="spf"><span>SPF counts toward DMARC</span><span class="val"></span></div>
+    <div class="verdict-row" data-row="dkim"><span>DKIM counts toward DMARC</span><span class="val"></span></div>
+    <div class="verdict-row" data-row="dmarc"><span>DMARC</span><span class="val"></span></div>
+    <div class="sim-action"><strong data-out="title"></strong><p class="sim-why" data-out="why"></p></div>
+  </div>
+</div></div>
+    </div>
+  </section>
+
+  <section class="scene" id="check" aria-labelledby="h-check">
+    <div class="wrap">
+      <p class="eyebrow">03 · Check</p>
+      <h2 id="h-check">Predict the verdict.</h2>
+      <div data-step="1">
+<form class="check" data-component="check">
+  <fieldset>
+    <legend>A phishing email passes SPF for <code>mailer.badguy.example</code>, has no DKIM signature, and shows <code>From: payroll@acme-corp.example</code>. Acme publishes <code>p=reject</code>. What happens?</legend>
+    <label class="choice"><input type="radio" name="q1" value="a" data-feedback="SPF passed, but for the attacker's domain. It isn't aligned with acme-corp.example, so it doesn't count."><span>It's delivered, because SPF passed.</span></label>
+    <label class="choice"><input type="radio" name="q1" value="b" data-correct data-feedback="Neither check passes in alignment with acme-corp.example, so DMARC fails, and p=reject tells the receiver to refuse it."><span>It's rejected, because DMARC fails with no aligned pass.</span></label>
+    <label class="choice"><input type="radio" name="q1" value="c" data-feedback="Quarantine is what p=quarantine asks for. This domain published p=reject."><span>It goes to the spam folder.</span></label>
+    <label class="choice"><input type="radio" name="q1" value="d" data-feedback="DMARC needs one aligned pass, not two. A missing DKIM alone wouldn't sink a message that had an aligned SPF pass."><span>It's rejected, because DMARC requires both SPF and DKIM to pass.</span></label>
+  </fieldset>
+  <div class="check-actions"><button class="btn" type="submit">Check answer</button><button class="btn ghost" type="reset">Reset</button></div>
+  <p class="feedback" role="status" aria-live="polite"></p>
+</form></div>
+    </div>
+  </section>
+
+  <section class="scene" id="scenario" aria-labelledby="h-scn">
+    <div class="wrap">
+      <p class="eyebrow">04 · Scenario</p>
+      <h2 id="h-scn">The Friday favor.</h2>
+      <p class="muted" data-step="1">Your choices draw the path. Some routes end badly.</p>
+      <div data-step="2"><div class="scenario" data-component="scenario"><ol class="scn-path" aria-label="Your path so far"></ol><div class="scn-stage" aria-live="polite"></div><script type="application/json">{"start": "s0", "nodes": {"s0": {"text": "Friday, 4:52 pm. An email from \"Dana Ruiz, CFO\" lands in your inbox: she needs five $200 gift cards for a client event tonight, she's stuck in meetings, reply by email only.", "evidence": "From: Dana Ruiz <dana.ruiz@acrne-corp.example>\nReply-To: dana.cfo.office@freemail.example\nSubject: Quick favor - urgent", "choices": [{"label": "Buy the cards and email Dana the codes.", "short": "bought cards", "tone": "bad", "to": "bad"}, {"label": "Reply and ask Dana to confirm it's really her.", "short": "replied", "to": "reply"}, {"label": "Look closer at the sender before doing anything.", "short": "inspected", "tone": "good", "to": "inspect"}]}, "reply": {"text": "Your reply goes to the Reply-To address, not Dana. Two minutes later: \"Yes it's me!! Need them in 20 min please.\" You just confirmed to the attacker that you're engaged.", "choices": [{"label": "Buy the cards now, she confirmed.", "short": "bought cards", "tone": "bad", "to": "bad"}, {"label": "Call Dana on the number in the company directory.", "short": "called Dana", "tone": "good", "to": "inspect"}]}, "inspect": {"text": "Look at the domain: acrne-corp.example, with \"r n\" posing as \"m\". The attacker owns that lookalike domain, so it can pass SPF, DKIM and DMARC perfectly. DMARC only protects the exact domain acme-corp.example. Your eyes are the last control.", "evidence": "Authentication-Results: spf=pass smtp.mailfrom=acrne-corp.example;\n  dkim=pass header.d=acrne-corp.example; dmarc=pass header.from=acrne-corp.example", "choices": [{"label": "Report it with the Report Phish button.", "short": "reported", "tone": "good", "to": "good"}, {"label": "Delete it and get back to work.", "short": "deleted", "to": "ok"}]}, "bad": {"end": true, "tone": "bad", "title": "$1,000 gone, no way back.", "text": "Gift-card codes are spent within minutes and can't be recovered. The attacker used urgency, authority, and an off-channel reply to skip every technical control. Debrief: what was the first moment you could have paused?"}, "ok": {"end": true, "tone": "ok", "title": "You're safe. Your coworkers may not be.", "text": "The same email went to 30 people. Deleting protects only you; reporting lets the security team block acrne-corp.example for everyone and pull the message from other inboxes."}, "good": {"end": true, "tone": "good", "title": "Caught, reported, contained.", "text": "Security blocks the lookalike domain and removes the message from 30 inboxes. Takeaway: a DMARC pass proves the email really came from the domain shown, not that the domain is the one you trust."}}}</script></div></div>
+    </div>
+  </section>
+
+  <section class="scene" id="recap" aria-labelledby="h-recap">
+    <div class="wrap">
+      <p class="eyebrow">05 · Exit ticket</p>
+      <h2 id="h-recap">Three signals to remember.</h2>
+      <ol class="recap">
+        <li data-step="1"><span class="dot" aria-hidden="true"></span><span><strong>SPF</strong> approves the server · <strong>DKIM</strong> verifies the seal · <strong>DMARC</strong> demands one of them aligns with From.</span></li>
+        <li data-step="2"><span class="dot" aria-hidden="true"></span><span><code>p=none</code> only watches. Protection starts at quarantine and reject.</span></li>
+        <li data-step="3"><span class="dot" aria-hidden="true"></span><span>Lookalike domains pass everything. People and the Report button close that gap.</span></li>
+      </ol>
+      <p class="ticket" data-step="4">Exit ticket: <em>why can a phishing email pass DMARC and still be malicious?</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="credits"><p><strong>Design direction: Signal Map.</strong> Built from these Muzli references (ideas only, no layouts or images copied):</p><ul><li><a href="https://www.sybiosme.com/en">SYBIOSME — Halftone & 3D Scrollytelling</a>, SYBIOSME (me.muz.li/sybiosme): a pinned scene that transforms as you scroll, and the halftone reveal</li><li><a href="https://constellations-of-progress.vercel.app/">Constellations of Progress</a>, community upload: progress drawn as a constellation that lights up node by node</li><li><a href="https://dribbble.com/shots/27622883-Cyber-Defense-Dashboard-Design">Cyber Defense Dashboard (SentinelX)</a>, Juice Lab (me.muz.li/juicelab-design): a dark SOC surface with teal live-traffic paths</li></ul><p>Fonts: Fraunces, IBM Plex Sans, JetBrains Mono (SIL Open Font License), embedded.</p></footer>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Proofreading Report - Sample: Intro to Networking</title>
+<style>
+  /* Change #1F3A5F to your school color (keep 4.5:1 on white). No external assets or fonts. */
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+         margin: 24px auto; max-width: 960px; color: #222; font-size: 14px; }
+  h1, h2 { color: #1F3A5F; }
+  h1 { font-size: 22px; border-bottom: 3px solid #1F3A5F; padding-bottom: 6px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  h2 .type { font-weight: normal; color: #595959; font-size: 13px; }
+  .meta { color: #555; margin-bottom: 6px; }
+  .totals span { font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .totals .red    { background: #FDECEA; color: #A3261B; }
+  .totals .yellow { background: #FFF4D6; color: #7A5200; }
+  .totals .gray   { background: #F3F3F3; color: #595959; }
+  .notreached { color: #7A5200; margin: 4px 0 14px; }
+  table.summary { border-collapse: collapse; width: 100%; margin: 14px 0 10px; }
+  table.summary th { background: #1F3A5F; color: #fff; text-align: left; padding: 6px 10px; }
+  table.summary td { border: 1px solid #ddd; padding: 5px 10px; }
+  table.summary a { color: #1F3A5F; }
+  table.summary tr:nth-child(even) td { background: #F3F6FA; }
+  .pill { padding: 1px 10px; border-radius: 10px; font-weight: bold; font-size: 12px; }
+  .pill.ok     { background: #E6F4EA; color: #1E6B3C; }
+  .pill.fix    { background: #FDECEA; color: #A3261B; }
+  .pill.check  { background: #FFF4D6; color: #7A5200; }
+  .pill.draft  { background: #F3F3F3; color: #595959; font-weight: normal; }
+  .item { border: 1px solid #ddd; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; }
+  ul.findings { list-style: none; padding: 0; margin: 8px 0; }
+  ul.findings li { padding: 6px 10px; margin: 5px 0; border-radius: 4px; border-left: 5px solid; }
+  ul.findings li.error   { background: #FDECEA; border-color: #A3261B; }  /* fix this */
+  ul.findings li.warn    { background: #FFF4D6; border-color: #7A5200; }  /* judgment call */
+  ul.findings li.review  { background: #F3F3F3; border-color: #999; }     /* needs human review */
+  .quote { font-style: italic; color: #444; }
+  .quote::before { content: "\201C"; } .quote::after { content: "\201D"; }
+  .src a { color: #1F3A5F; font-size: 12px; }
+  div.fix { border: 2px solid #1F3A5F; border-radius: 6px; background: #F3F6FA;
+         padding: 8px 12px; margin-top: 6px; position: relative; }
+  div.fix p { margin: 0 70px 0 0; white-space: pre-wrap; }
+  .copybtn { position: absolute; top: 8px; right: 8px; border: 1px solid #1F3A5F;
+             background: #fff; color: #1F3A5F; border-radius: 4px; padding: 3px 10px;
+             cursor: pointer; font-size: 12px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #1A73E8; outline-offset: 2px; }
+  .copybtn:hover { background: #1F3A5F; color: #fff; }
+  ul.linklist { list-style: none; padding: 0; margin: 8px 0; }
+  ul.linklist li { padding: 4px 8px; margin: 2px 0; border-radius: 4px; background: #F3F6FA;
+                   word-break: break-all; }
+  ul.linklist li.linkdomain { background: none; font-weight: bold; color: #1F3A5F;
+                              margin-top: 10px; border-bottom: 1px solid #ddd; border-radius: 0; }
+  ul.linklist li.linkdone { background: #E6F4EA; }
+  ul.linklist li.linkdone a { color: #1E6B3C; }
+  ul.linklist a { color: #1F3A5F; }
+  ul.linklist .src { display: block; color: #595959; font-size: 12px; margin-left: 24px; }
+  ul.linklist input.linkbox { margin-right: 8px; transform: scale(1.15); }
+  .linkprog { font-weight: bold; color: #555; }
+  .origin { font-size: 11px; padding: 1px 7px; border-radius: 8px; background: #EEE; color: #555; }
+  .origin.template { background: #E8F0FE; color: #1A4F9C; }
+  #upstream { border-color: #1A4F9C; }
+  #upstream h2 { color: #1A4F9C; }
+</style>
+</head>
+<body>
+<h1>Course Proofreading Report - Sample: Intro to Networking</h1>
+<p class="meta">Course 12345 (made-up course) &middot; 64 content items checked &middot; Generated December 16, 2026</p>
+<p class="meta">48 quiz questions and 6 rubrics checked &middot; 11 math checks run, 10 passed &middot; spelling candidates: on</p>
+<p class="totals">
+  <span class="red">4 fix</span>
+  <span class="yellow">1 judgment</span>
+  <span class="gray">1 review</span>
+</p>
+<table class="summary"><tr><th>Item</th><th>Type</th><th>Origin</th><th>Spelling / grammar</th><th>Math</th><th>Consistency</th><th>Clarity</th><th>Status</th></tr>
+<tr><td><a href="#i1">Module 3: Subnetting</a></td><td>page</td><td><span class="origin">course</span></td><td>1</td><td>1</td><td>0</td><td>0</td><td><span class="pill fix">fix</span></td></tr>
+<tr><td><a href="#i2">Subnetting lab</a></td><td>assignment</td><td><span class="origin">course</span></td><td>0</td><td>0</td><td>2</td><td>1</td><td><span class="pill fix">fix</span></td></tr>
+<tr><td>Module 4: Routing</td><td>page</td><td><span class="origin">course</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td><span class="pill ok">clean</span></td></tr></table>
+<div class="item" id="i1"><h2>Module 3: Subnetting <span class="type">page</span></h2><ul class="findings"><li class="error"><b>Grammar:</b> <span class="quote">Welcome to the the first lab.</span> &middot; doubled word<div class="fix"><button class="copybtn" onclick="copyFix(this)">Copy</button><p>Welcome to the first lab.</p></div></li><li class="error"><b>Math:</b> <span class="quote">A /26 network has 126 usable hosts.</span> &middot; 2^(32-26) - 2 = 62<div class="fix"><button class="copybtn" onclick="copyFix(this)">Copy</button><p>A /26 network has 62 usable hosts.</p></div></li></ul></div>
+<div class="item" id="i2"><h2>Subnetting lab <span class="type">assignment</span></h2><ul class="findings"><li class="error"><b>Consistency:</b> <span class="quote">This lab is worth 20 points.</span> &middot; Canvas is set to 25 points<div class="fix"><button class="copybtn" onclick="copyFix(this)">Copy</button><p>This lab is worth 25 points.</p></div></li><li class="error"><b>Consistency:</b> <span class="quote">Due Monday, March 9, 2027</span> &middot; March 9, 2027 is a Tuesday<div class="fix"><button class="copybtn" onclick="copyFix(this)">Copy</button><p>Due Tuesday, March 9, 2027</p></div></li><li class="warn"><b>Clarity:</b> <span class="quote">Submit it there when done.</span> &middot; "there" could mean the lab page or the discussion</li><li class="review"><b>Review:</b> <span class="quote">Topology diagram</span> &middot; the text is inside an image, so a person needs to read it</li></ul></div>
+<p class="meta">This is a made-up course used to show what a report looks like.</p>
+<script>
+function copyFix(btn) {
+  var text = btn.parentElement.querySelector("p").innerText;
+  function done() { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done);
+  } else { /* file:// fallback */
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta); done();
+  }
+}
+
+/* Manual link checklist: persist checkbox state per course in localStorage.
+   Everything is wrapped in try/catch - if storage is unavailable (some file://
+   contexts, private windows), the checkboxes still work for the session. */
+(function () {
+  var box = document.getElementById("linkcheck");
+  if (!box) return;
+  var KEY = "canvas-proofreader-links-" + (box.getAttribute("data-course") || "course");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var boxes = box.querySelectorAll("input.linkbox");
+  var counter = document.getElementById("linkcount");
+  function refresh() {
+    var n = 0;
+    boxes.forEach(function (b) { if (b.checked) n++; b.parentElement.parentElement.classList.toggle("linkdone", b.checked); });
+    if (counter) counter.textContent = n;
+  }
+  var st = load();
+  boxes.forEach(function (b) {
+    if (st[b.getAttribute("data-key")]) b.checked = true;
+    b.addEventListener("change", function () {
+      var s = load();
+      if (b.checked) s[b.getAttribute("data-key")] = 1; else delete s[b.getAttribute("data-key")];
+      save(s); refresh();
+    });
+  });
+  var reset = document.getElementById("linkreset");
+  if (reset) reset.addEventListener("click", function () {
+    if (!confirm("Clear all checkmarks?")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    boxes.forEach(function (b) { b.checked = false; });
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

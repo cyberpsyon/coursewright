@@ -1,0 +1,81 @@
+/* Direction: LAB SHELF. Signatures: Interaction Library by Jungik Lee (each interaction is a notebook on a shelf,
+   named by its verb; pull it out and try it) + Jonatan Robin's Interactive Desk (one object scene on a single bold colour field, springy response). */
+:root{--field:#25c2a0;--on-field:#04130f}
+[data-theme="light"]{--field:#0b7a63;--on-field:#ffffff}
+
+/* hero: bold colour field + shelf */
+.hero{background:var(--field);color:var(--on-field);min-height:calc(100vh - var(--topbar-h));display:flex;align-items:center;border-bottom:0;overflow:hidden}
+.hero .eyebrow{color:var(--on-field)}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.8rem);letter-spacing:-.03em;line-height:.98;max-width:11ch}
+.hero .lead{font-size:1.2rem;max-width:40ch}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,5rem);align-items:end;width:100%}
+.hero-copy{animation:rise .8s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+
+.shelf{position:relative;height:min(460px,62vh)}
+.shelf ol{list-style:none;margin:0;padding:0 1.25rem;height:100%;display:flex;align-items:flex-end;gap:10px}
+.shelf li{height:var(--h);flex:1 1 0;max-width:96px;transform:rotate(var(--tilt));transform-origin:bottom left;
+  animation:drop .7s var(--ease-spring) both}
+.shelf li:nth-child(1){animation-delay:.10s}.shelf li:nth-child(2){animation-delay:.16s}.shelf li:nth-child(3){animation-delay:.22s}
+.shelf li:nth-child(4){animation-delay:.28s}.shelf li:nth-child(5){animation-delay:.34s}.shelf li:nth-child(6){animation-delay:.40s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(var(--tilt))}}
+.shelf a{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;padding:.9rem .25rem;border-radius:6px 6px 3px 3px;
+  text-decoration:none;color:var(--sp-ink);background:var(--sp-bg);
+  box-shadow:inset 6px 0 0 rgba(0,0,0,.12),inset -2px 0 0 rgba(255,255,255,.12),0 14px 24px -14px rgba(0,0,0,.6);
+  transition:transform .45s var(--ease-spring),box-shadow .3s}
+.shelf a:hover,.shelf a:focus-visible{transform:translateY(-18px);box-shadow:inset 6px 0 0 rgba(0,0,0,.12),0 26px 30px -16px rgba(0,0,0,.7)}
+.shelf a.is-pulled{transform:translateY(-56px) rotate(-3deg)}
+.shelf a:focus-visible{outline:3px solid var(--on-field);outline-offset:4px}
+.sp-n{font:600 .72rem var(--font-mono);opacity:.8}
+.sp-v{writing-mode:vertical-rl;transform:rotate(180deg);font:600 clamp(1.3rem,2.2vw,1.9rem)/1 var(--font-display);letter-spacing:.01em}
+.sp-s{writing-mode:vertical-rl;transform:rotate(180deg);font:500 .66rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.sp-navy{--sp-bg:#0b1220;--sp-ink:#e2e8f0}
+.sp-paper{--sp-bg:#e9edf2;--sp-ink:#0b1220}
+.sp-amber{--sp-bg:#f59e0b;--sp-ink:#1a1204}
+.sp-slate{--sp-bg:#334155;--sp-ink:#f1f5f9}
+.plank{position:absolute;left:0;right:0;bottom:-16px;height:16px;background:#0b1220;border-radius:3px;box-shadow:0 18px 30px -10px rgba(0,0,0,.55)}
+
+/* notebook pages */
+.nb{border-bottom:0}
+.nb-page{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:clamp(1.5rem,4vw,3.25rem) clamp(1.5rem,4vw,3.5rem) clamp(1.5rem,4vw,3.5rem) calc(clamp(1.5rem,4vw,3.5rem) + 18px);
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.7)}
+.nb-page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18px;border-radius:4px 0 0 4px;background:var(--surface-3);
+  border-right:2px dashed var(--line-strong)}
+.nb-tab{position:absolute;top:-1px;right:clamp(1.25rem,4vw,3rem);transform:translateY(-100%);margin:0;font:600 .72rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+  background:var(--accent);color:var(--on-accent);padding:.45rem .8rem;border-radius:8px 8px 0 0}
+.nb + .nb{padding-top:clamp(5rem,12vh,9rem)}
+.is-seen .nb-page{animation:open .7s var(--ease-spring) both}
+@keyframes open{from{transform:translateY(40px) rotate(-.6deg);opacity:0}}
+
+/* envelope */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.letter{position:relative;height:340px;display:flex;flex-direction:column;justify-content:flex-end}
+.env-back{position:absolute;left:0;right:0;bottom:64px;height:200px;background:var(--surface-3);border-radius:10px}
+.sheet{position:absolute;left:6%;right:6%;bottom:80px;height:190px;padding:1.1rem 1.25rem;background:#f8fafc;color:#0b1220;border-radius:6px;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:transform .7s var(--ease-spring),visibility 0s .7s;visibility:hidden;font-size:.95rem}
+.sheet .eyebrow{color:#0b6b57}.sheet .muted{color:#4a5568}
+.sheet-from{font:600 .92rem var(--font-mono);color:#0b6b57;margin:0 0 .35rem}
+.sheet-note{font:500 .8rem var(--font-mono);margin:0;color:#4a5568}
+.letter.is-open .sheet{transform:translateY(-118px) rotate(-2deg);visibility:visible;transition:transform .7s var(--ease-spring),visibility 0s}
+.env-front{position:absolute;left:0;right:0;bottom:64px;height:132px;padding:1rem 1.25rem;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:4px 4px 10px 10px;
+  clip-path:polygon(0 0,50% 34%,100% 0,100% 100%,0 100%);padding-top:3.2rem;z-index:2}
+.env-addr{font:500 .88rem var(--font-mono);margin:0;color:var(--danger-text)}
+.env-front .eyebrow{margin-bottom:.35rem}
+.env-btn{position:relative;z-index:3;align-self:flex-start}
+
+/* flip cards: lab-shelf look on top of the core card */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.recap{counter-reset:k;list-style:none;padding:0;margin:2rem 0;display:grid;gap:.8rem;max-width:860px}
+.recap li{counter-increment:k;position:relative;padding:1rem 1.25rem 1rem 3.6rem;background:var(--surface-2);border-radius:10px;font-size:1.1rem}
+.recap li::before{content:counter(k,decimal-leading-zero);position:absolute;left:1.1rem;top:1.05rem;font:600 .9rem var(--font-mono);color:var(--accent)}
+.ticket{border:2px dashed var(--accent-line);border-radius:10px;padding:1rem 1.25rem;display:inline-block;transform:rotate(-.6deg)}
+.sim-panel,.check,.scenario{background:var(--surface-2)}
+.scn-choices button{background:var(--surface-3)}
+
+@media (max-width:900px){
+  .hero-grid,.split,.cards{grid-template-columns:1fr}
+  .shelf{height:300px}
+  .card{height:250px}
+}
+@media (prefers-reduced-motion:reduce){.shelf li,.hero-copy,.is-seen .nb-page{animation:none}}
+.topbar{background:var(--bg)}

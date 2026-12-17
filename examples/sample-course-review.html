@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Review - Sample: Intro to Networking</title>
+<style>
+  /* course-architect report. Self-contained: no external assets. Change --brand to match your school; keep 4.5:1 contrast. */
+  :root { --brand: #1F3A5F; --brand-soft: #F3F6FA; --ok: #1E6B3C; --ok-bg: #E6F4EA; --fix: #B3261E; --fix-bg: #FDECEA; --chk: #8A6100; --chk-bg: #FFF4D6; --ink: #222; --muted: #595959; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+  header { background: var(--brand); color: #fff; padding: 20px 28px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header .meta { opacity: .95; font-size: 13px; }
+  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #ddd; padding: 8px 28px; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+  nav a { color: var(--brand); text-decoration: none; font-weight: 600; }
+  nav a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 28px 60px; }
+  h2 { color: var(--brand); font-size: 19px; margin: 32px 0 10px; border-bottom: 2px solid var(--brand); padding-bottom: 4px; }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; background: var(--brand-soft); }
+  .card .big { font-size: 30px; font-weight: 700; color: var(--brand); }
+  .card .big small { font-size: 15px; color: var(--muted); }
+  .verdict { padding: 10px 14px; border-radius: 6px; border-left: 6px solid; }
+  .verdict.ok { background: var(--ok-bg); border-color: var(--ok); }
+  .verdict.fix { background: var(--fix-bg); border-color: var(--fix); }
+  main a { color: var(--brand); }
+  table.summary { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+  table.summary th { background: var(--brand); color: #fff; text-align: left; padding: 6px 10px; }
+  table.summary td { border: 1px solid #ddd; padding: 6px 10px; vertical-align: top; }
+  table.summary td:first-child { white-space: nowrap; }
+  table.summary tr:nth-child(even) td { background: var(--brand-soft); }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .pill.fix { background: var(--fix-bg); color: var(--fix); }
+  .pill.check { background: var(--chk-bg); color: var(--chk); }
+  .pill.draft { background: #F0F0F0; color: var(--muted); }
+  .item { border: 1px solid #ddd; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .item.st-not_met { border-left: 6px solid var(--fix); }
+  .item.st-cant_verify { border-left: 6px solid var(--chk); }
+  .item.st-met { border-left: 6px solid var(--ok); }
+  .itemhead .tags { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  ul.evidence { margin: 6px 0; padding-left: 18px; }
+  .where { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); }
+  .quote { font-style: italic; }
+  .quote:not(:empty)::before { content: "\201C"; } .quote:not(:empty)::after { content: "\201D"; }
+  .action { background: var(--brand-soft); padding: 6px 10px; border-radius: 6px; }
+  .fixbox { position: relative; border: 2px solid var(--brand); border-radius: 6px; margin-top: 6px; }
+  .fixbox pre { margin: 0; padding: 10px 80px 10px 12px; white-space: pre-wrap; font-size: 12px; max-height: 320px; overflow: auto; }
+  .copybtn { position: absolute; top: 6px; right: 6px; border: 1px solid var(--brand); background: #fff; color: var(--brand); border-radius: 4px; padding: 3px 10px; cursor: pointer; font-size: 12px; min-height: 24px; }
+  .copybtn:hover { background: var(--brand); color: #fff; }
+  .ver { font-size: 11px; padding: 0 6px; border-radius: 6px; }
+  .ver.ok { background: var(--ok-bg); color: var(--ok); } .ver.fix { background: var(--chk-bg); color: var(--chk); }
+  ul.findings { list-style: none; padding: 0; margin: 6px 0; }
+  ul.findings li { padding: 5px 10px; margin: 4px 0; border-radius: 4px; border-left: 5px solid; font-size: 13px; }
+  ul.findings li.error { background: var(--fix-bg); border-color: var(--fix); }
+  ul.findings li.warn { background: var(--chk-bg); border-color: var(--chk); }
+  details { margin: 6px 0; } summary { cursor: pointer; font-weight: 600; }
+  body.onlyfix .item.st-met, body.onlyfix .item.st-na { display: none; }
+  @media print { nav, .copybtn, #onlyfix { display: none; } header { background: none; color: var(--ink); } }
+  @media (prefers-color-scheme: dark) {
+    body { background: #161616; color: #eee; } h2, main a, nav a, .card .big { color: #9CC3F0; } h2 { border-color: #9CC3F0; } .verdict, ul.findings li.error, ul.findings li.warn { color: #222; } nav { background: #161616; border-color: #333; }
+    .card, .action, table.summary tr:nth-child(even) td { background: #1b2430; } .item, table.summary td, .card { border-color: #3a3a3a; }
+    .where, .itemhead .tags { color: #bdbdbd; } .copybtn { background: #161616; color: #9CC3F0; border-color: #9CC3F0; } .card .big small, main > p { color: #bdbdbd !important; }
+  }
+</style>
+</head>
+<body>
+<header><h1>Course Review: Sample: Intro to Networking</h1><div class="meta">CIS 120 (made-up course) · online, asynchronous · profile: generic · full review · source: documents · 2026-12-16</div></header>
+<nav aria-label="Report sections"><a href="#summary">Summary</a><a href="#priorities">Priority fixes</a><a href="#details">Standards</a><a href="#beyond">Learning science</a><a href="#workload">Workload</a><a href="#readiness">Readiness</a><a href="#auto">Automated scan</a><a href="#oscqr">OSCQR view</a></nav>
+<main>
+<section id="summary"><h2>Summary</h2>
+<div class="cards">
+<div class="card"><div class="big">89<small>/101</small></div><div>QM-aligned points</div></div>
+<div class="card"><div class="big">19<small>/22</small></div><div>Essential standards met</div></div>
+<div class="card"><div class="big">5</div><div>Standards to fix</div></div>
+<div class="card"><div class="big">3</div><div>Accessibility legal-floor flags</div></div>
+</div>
+<p class="verdict fix"><strong>Not yet: essential standards or points short.</strong> Threshold: every applicable Essential and at least 86 of 101 points (85%, rounded up). This is an internal estimate, not an official QM review or certification.</p>
+<p><strong>RSI:</strong> Reply time is stated. Feedback turnaround, weekly announcements, and outreach to inactive students are not.</p>
+<h3>Strengths</h3><ul><li>Every module follows the same path from overview to wrap-up.</li><li>Labs use realistic tickets instead of definition questions.</li></ul>
+</section>
+<section id="priorities"><h2>Priority fixes</h2><p>Order: Essential standards first, then by points, then quickest fixes.</p><table class="summary"><thead><tr><th>Check</th><th>Standard</th><th>Issue</th><th>Fix size</th><th>Action</th></tr></thead><tbody><tr><td><a href="#CA-2.1">CA-2.1</a></td><td>QM 2.1 (3 pts, Essential)</td><td>Course objectives use observable verbs</td><td>Minor</td><td>Rewrite objectives 1 and 4 with an observable verb: &quot;Classify network problems by OSI layer using symptoms from a scenario.&quot;</td></tr><tr><td><a href="#CA-5.3">CA-5.3</a></td><td>QM 5.3 (3 pts, Essential)</td><td>Instructor interaction plan</td><td>Minor</td><td>Add a short &quot;How I&#x27;ll interact with you&quot; block to Start Here.</td></tr><tr><td><a href="#CA-8.3">CA-8.3</a></td><td>QM 8.3 (3 pts, Essential)</td><td>Accessible text, tables, and files</td><td>Moderate</td><td>Name the destination in each link.</td></tr><tr><td><a href="#CA-8.5">CA-8.5</a></td><td>QM 8.5 (2 pts)</td><td>Captions and transcripts</td><td>Moderate</td><td>Edit the captions for the four videos.</td></tr><tr><td><a href="#CA-3.6">CA-3.6</a></td><td>QM 3.6 (1 pts)</td><td>Integrity and AI-use guidance</td><td>Minor</td><td>Add one AI-use line per assignment.</td></tr></tbody></table></section>
+<section id="details"><h2>Standard-by-standard</h2><p><label><input type="checkbox" id="onlyfix"> Show only Not Met / Can't verify</label></p><h3>1. Course overview and getting started</h3><div class="item st-met" id="CA-1.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.1</strong> New students can tell where to start
+<span class="tags">QM 1.1 · 3 pts · Essential · OSCQR 1 Getting started, 2 Course overview (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-1.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.2</strong> The course explains how it works
+<span class="tags">QM 1.2 · 3 pts · Essential · OSCQR 2 Course overview (RSI), 3 Course information area/syllabus (RSI), 7 Course modality </span></div>
+
+</div><div class="item st-met" id="CA-1.3"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.3</strong> Communication ground rules
+<span class="tags">QM 1.3 · 2 pts · OSCQR 39 Interaction (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-1.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.4</strong> Course and school policies
+<span class="tags">QM 1.4 · 2 pts · OSCQR 5 Campus policies, 44 Course grading policies </span></div>
+
+</div><div class="item st-met" id="CA-1.5"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.5</strong> Technology requirements
+<span class="tags">QM 1.5 · 2 pts · OSCQR 13 Access to technology </span></div>
+
+</div><div class="item st-met" id="CA-1.6"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.6</strong> Technical skills students need
+<span class="tags">QM 1.6 · 1 pts · OSCQR 11 Requisite technology skills, 12 Scaffolding of technical skills </span></div>
+
+</div><div class="item st-met" id="CA-1.7"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.7</strong> Prior knowledge
+<span class="tags">QM 1.7 · 1 pts · OSCQR 3 Course information area/syllabus (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-1.8"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.8</strong> Instructor welcome
+<span class="tags">QM 1.8 · 1 pts · OSCQR 10 Contact information, 40 Instructor presence </span></div>
+
+</div><div class="item st-met" id="CA-1.9"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-1.9</strong> Students introduce themselves
+<span class="tags">QM 1.9 · 1 pts · OSCQR 41 Class community (RSI) </span></div>
+
+</div><h3>2. Objectives and alignment</h3><div class="item st-not_met" id="CA-2.1"><div class="itemhead"><span class="pill fix">Not Met</span> <strong>CA-2.1</strong> Course objectives use observable verbs
+<span class="tags">QM 2.1 · 3 pts · Essential · OSCQR 9 Course objectives <span class="ver ok">verified</span></span></div>
+<p>Two of five course objectives use verbs no one can observe.</p><ul class='evidence'><li><span class="where">Syllabus, Course objectives</span> <span class="quote">Students will understand the OSI model.</span></li></ul>
+<p class='action'><strong>Fix (Minor):</strong> Rewrite objectives 1 and 4 with an observable verb: &quot;Classify network problems by OSI layer using symptoms from a scenario.&quot;</p><div class="fixbox"><button class="copybtn" type="button">Copy</button><pre>&lt;li&gt;Classify network problems by OSI layer using symptoms from a scenario.&lt;/li&gt;</pre></div></div><div class="item st-met" id="CA-2.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-2.2</strong> Module objectives are observable and mapped
+<span class="tags">QM 2.2 · 3 pts · Essential · OSCQR 9 Course objectives </span></div>
+
+</div><div class="item st-met" id="CA-2.3"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-2.3</strong> Objectives are easy to find
+<span class="tags">QM 2.3 · 3 pts · Essential · OSCQR 9 Course objectives, 2 Course overview (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-2.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-2.4</strong> Each task names its objective
+<span class="tags">QM 2.4 · 3 pts · Essential · OSCQR 9 Course objectives, 19 Instructions </span></div>
+
+</div><div class="item st-met" id="CA-2.5"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-2.5</strong> Demand fits the course level
+<span class="tags">QM 2.5 · 3 pts · Essential · OSCQR 30 Higher order thinking </span></div>
+
+</div><h3>3. Assessment and measurement</h3><div class="item st-met" id="CA-3.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-3.1</strong> Assessments match objectives
+<span class="tags">QM 3.1 · 3 pts · Essential · OSCQR 45 Learner assessment </span></div>
+
+</div><div class="item st-met" id="CA-3.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-3.2</strong> Grading policy is clear and consistent
+<span class="tags">QM 3.2 · 3 pts · Essential · OSCQR 44 Course grading policies </span></div>
+
+</div><div class="item st-met" id="CA-3.3"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-3.3</strong> Criteria shown before work starts
+<span class="tags">QM 3.3 · 3 pts · Essential · OSCQR 46 Assignment grading criteria </span></div>
+
+</div><div class="item st-met" id="CA-3.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-3.4</strong> Varied, sequenced assessments
+<span class="tags">QM 3.4 · 2 pts · OSCQR 45 Learner assessment, 47 Formative assessment </span></div>
+
+</div><div class="item st-met" id="CA-3.5"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-3.5</strong> Early and repeated feedback
+<span class="tags">QM 3.5 · 2 pts · OSCQR 47 Formative assessment, 38 Instructor feedback (RSI), 49 Gradebook </span></div>
+
+</div><div class="item st-not_met" id="CA-3.6"><div class="itemhead"><span class="pill fix">Not Met</span> <strong>CA-3.6</strong> Integrity and AI-use guidance
+<span class="tags">QM 3.6 · 1 pts · OSCQR 5 Campus policies <span class="ver ok">verified</span></span></div>
+<p>One general policy. No assignment says whether AI is allowed.</p><ul class='evidence'><li><span class="where">Searched: syllabus, 6 assignments</span> <span class="quote"></span></li></ul>
+<p class='action'><strong>Fix (Minor):</strong> Add one AI-use line per assignment.</p></div><h3>4. Instructional materials</h3><div class="item st-met" id="CA-4.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-4.1</strong> Materials serve objectives
+<span class="tags">QM 4.1 · 3 pts · Essential · OSCQR 29 Variety (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-4.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-4.2</strong> Purpose of materials is explained
+<span class="tags">QM 4.2 · 3 pts · Essential · OSCQR 19 Instructions, 2 Course overview (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-4.3"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-4.3</strong> Sources are credited
+<span class="tags">QM 4.3 · 2 pts · OSCQR 33 Copyright </span></div>
+
+</div><div class="item st-met" id="CA-4.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-4.4</strong> Materials are current
+<span class="tags">QM 4.4 · 2 pts · OSCQR — </span></div>
+
+</div><div class="item st-met" id="CA-4.5"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-4.5</strong> Variety of materials
+<span class="tags">QM 4.5 · 2 pts · OSCQR 29 Variety (RSI), 32 Open educational resources </span></div>
+
+</div><h3>5. Activities and interaction (RSI)</h3><div class="item st-met" id="CA-5.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-5.1</strong> Activities rehearse the assessment
+<span class="tags">QM 5.1 · 3 pts · Essential · OSCQR 30 Higher order thinking, 31 Authentic activities </span></div>
+
+</div><div class="item st-met" id="CA-5.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-5.2</strong> Active interaction
+<span class="tags">QM 5.2 · 3 pts · Essential · OSCQR 39 Interaction (RSI), 42 Learner to learner interaction, 43 Learner contributions (RSI) </span></div>
+
+</div><div class="item st-not_met" id="CA-5.3"><div class="itemhead"><span class="pill fix">Not Met</span> <strong>CA-5.3</strong> Instructor interaction plan
+<span class="tags">QM 5.3 · 3 pts · Essential · OSCQR 38 Instructor feedback (RSI), 40 Instructor presence <span class="ver ok">verified</span></span></div>
+<p>Reply time is in the syllabus. Feedback turnaround and announcement rhythm aren&#x27;t anywhere.</p><ul class='evidence'><li><span class="where">Syllabus, Contact</span> <span class="quote">I usually reply within 24-48 hours.</span></li></ul>
+<p class='action'><strong>Fix (Minor):</strong> Add a short &quot;How I&#x27;ll interact with you&quot; block to Start Here.</p><div class="fixbox"><button class="copybtn" type="button">Copy</button><pre>&lt;h2&gt;How I&#x27;ll interact with you&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Questions:&lt;/strong&gt; I reply within [[24-48]] hours on weekdays.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Feedback:&lt;/strong&gt; graded work comes back within [[N]] business days.&lt;/li&gt;
+&lt;/ul&gt;</pre></div></div><div class="item st-met" id="CA-5.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-5.4</strong> Participation rules are specific
+<span class="tags">QM 5.4 · 2 pts · OSCQR 39 Interaction (RSI) </span></div>
+
+</div><h3>6. Course technology</h3><div class="item st-met" id="CA-6.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-6.1</strong> Tools have a learning purpose
+<span class="tags">QM 6.1 · 3 pts · Essential · OSCQR 13 Access to technology </span></div>
+
+</div><div class="item st-met" id="CA-6.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-6.2</strong> Tools are used actively
+<span class="tags">QM 6.2 · 2 pts · OSCQR 29 Variety (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-6.3"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-6.3</strong> Variety of tools
+<span class="tags">QM 6.3 · 1 pts · OSCQR 29 Variety (RSI) </span></div>
+
+</div><div class="item st-met" id="CA-6.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-6.4</strong> Data privacy information
+<span class="tags">QM 6.4 · 1 pts · OSCQR 14 Privacy policies </span></div>
+
+</div><h3>7. Learner support</h3><div class="item st-met" id="CA-7.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-7.1</strong> Tech help
+<span class="tags">QM 7.1 · 3 pts · Essential · OSCQR 6 Learner success resources </span></div>
+
+</div><div class="item st-met" id="CA-7.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-7.2</strong> Accessibility services
+<span class="tags">QM 7.2 · 3 pts · Essential · OSCQR 5 Campus policies </span></div>
+
+</div><div class="item st-met" id="CA-7.3"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-7.3</strong> Academic support
+<span class="tags">QM 7.3 · 3 pts · Essential · OSCQR 6 Learner success resources </span></div>
+
+</div><div class="item st-met" id="CA-7.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-7.4</strong> Student services
+<span class="tags">QM 7.4 · 1 pts · OSCQR 6 Learner success resources </span></div>
+
+</div><h3>8. Accessibility and usability</h3><div class="item st-met" id="CA-8.1"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-8.1</strong> Easy navigation
+<span class="tags">QM 8.1 · 3 pts · Essential · OSCQR 16 Course navigation, 13 Access to technology </span></div>
+
+</div><div class="item st-met" id="CA-8.2"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-8.2</strong> Readable pages
+<span class="tags">QM 8.2 · 3 pts · Essential · OSCQR 17 White space, 18 Contrast, 20 Grammar/spelling, 21 Text formatting, 23 Font and size </span></div>
+
+</div><div class="item st-not_met" id="CA-8.3"><div class="itemhead"><span class="pill fix">Not Met</span> <strong>CA-8.3</strong> Accessible text, tables, and files
+<span class="tags">QM 8.3 · 3 pts · Essential · OSCQR 34 Text accessibility, 24 Tables for layout, 25 Accessibility of tables, 26 Header rows/columns, 37 Hyperlink text <span class="ver ok">verified</span></span></div>
+<p>Nine links say &quot;click here&quot; or &quot;link.&quot;</p><ul class='evidence'><li><span class="where">Modules 2, 3, 5 overview pages</span> <span class="quote">Click here for the lab.</span></li></ul>
+<p class='action'><strong>Fix (Moderate):</strong> Name the destination in each link.</p></div><div class="item st-met" id="CA-8.4"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-8.4</strong> Image alternatives
+<span class="tags">QM 8.4 · 2 pts · OSCQR 35 Text equivalents, 36 Graphics/images </span></div>
+
+</div><div class="item st-not_met" id="CA-8.5"><div class="itemhead"><span class="pill fix">Not Met</span> <strong>CA-8.5</strong> Captions and transcripts
+<span class="tags">QM 8.5 · 2 pts · OSCQR 35 Text equivalents <span class="ver ok">verified</span></span></div>
+<p>Auto-captions on four videos look unreviewed.</p><ul class='evidence'><li><span class="where">Module 4, Subnetting walkthrough</span> <span class="quote">sub netting mask</span></li></ul>
+<p class='action'><strong>Fix (Moderate):</strong> Edit the captions for the four videos.</p></div><div class="item st-met" id="CA-8.6"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-8.6</strong> Media controls
+<span class="tags">QM 8.6 · 2 pts · OSCQR 22 Blinking text, 27 Slide layout/titles, 28 Slide transitions </span></div>
+
+</div><div class="item st-met" id="CA-8.7"><div class="itemhead"><span class="pill ok">Met</span> <strong>CA-8.7</strong> Vendor accessibility information
+<span class="tags">QM 8.7 · 1 pts · OSCQR 15 Accessible technology </span></div>
+
+</div></section>
+<section id="beyond"><h2>Learning-science and experience checks</h2><p>Not part of the QM score.</p><div class="item"><div class="itemhead"><span class="pill check">Opportunity</span> <strong>CA-9.2</strong> Retrieval and spacing</div><p>Each module ends with a quiz, but nothing returns to earlier modules.</p><p class=action><strong>Recommendation:</strong> Open modules 3 to 7 with two questions from earlier weeks.</p></div><div class="item"><div class="itemhead"><span class="pill ok">Strength</span> <strong>CA-9.5</strong> Authentic assessment</div><p>The final project is a network plan for a fictional clinic.</p></div></section>
+<section id="auto"><h2>Automated scan</h2><p>Automated checks catch only some accessibility issues. Confirm with your institution's tools, plus the manual checks in the review. <strong>Legal floor</strong> = WCAG 2.1 AA; <strong>best practice</strong> = WCAG 2.2 AA / usability.</p><h3>Structure</h3><ul class='findings'><li class="warn">S13 2 graded items without due dates</li></ul><h3>Accessibility</h3><details><summary>A06 Vague link text · 3 · legal floor</summary><ul class="findings"><li class="error"><span class="where">page:module-2-overview</span> link text: click here</li><li class="error"><span class="where">page:module-3-overview</span> link text: click here</li><li class="error"><span class="where">page:module-5-overview</span> link text: click here</li></ul></details><details><summary>A09 Table without caption · 1 · best practice</summary><ul class="findings"><li class="warn"><span class="where">page:module-2-overview</span> table without caption</li></ul></details></section>
+<section id="oscqr"><h2>OSCQR 4.0 view</h2><p>Each OSCQR standard shows the most serious status among the checks mapped to it. OSCQR Rubric © SUNY Online, CC BY 4.0.</p><table class="summary"><thead><tr><th>#</th><th>Standard</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>Getting started</td><td>Sufficiently Present</td></tr><tr><td>2</td><td>Course overview (RSI)</td><td>Sufficiently Present</td></tr><tr><td>3</td><td>Course information area/syllabus (RSI)</td><td>Sufficiently Present</td></tr><tr><td>4</td><td>Printable syllabus</td><td>Not reviewed</td></tr><tr><td>5</td><td>Campus policies</td><td>Minor Revision</td></tr><tr><td>6</td><td>Learner success resources</td><td>Sufficiently Present</td></tr><tr><td>7</td><td>Course modality</td><td>Sufficiently Present</td></tr><tr><td>8</td><td>Access/participation methods</td><td>Not reviewed</td></tr><tr><td>9</td><td>Course objectives</td><td>Minor Revision</td></tr><tr><td>10</td><td>Contact information</td><td>Sufficiently Present</td></tr><tr><td>11</td><td>Requisite technology skills</td><td>Sufficiently Present</td></tr><tr><td>12</td><td>Scaffolding of technical skills</td><td>Sufficiently Present</td></tr><tr><td>13</td><td>Access to technology</td><td>Sufficiently Present</td></tr><tr><td>14</td><td>Privacy policies</td><td>Sufficiently Present</td></tr><tr><td>15</td><td>Accessible technology</td><td>Sufficiently Present</td></tr><tr><td>16</td><td>Course navigation</td><td>Sufficiently Present</td></tr><tr><td>17</td><td>White space</td><td>Sufficiently Present</td></tr><tr><td>18</td><td>Contrast</td><td>Sufficiently Present</td></tr><tr><td>19</td><td>Instructions</td><td>Sufficiently Present</td></tr><tr><td>20</td><td>Grammar/spelling</td><td>Sufficiently Present</td></tr><tr><td>21</td><td>Text formatting</td><td>Sufficiently Present</td></tr><tr><td>22</td><td>Blinking text</td><td>Sufficiently Present</td></tr><tr><td>23</td><td>Font and size</td><td>Sufficiently Present</td></tr><tr><td>24</td><td>Tables for layout</td><td>Moderate Revision</td></tr><tr><td>25</td><td>Accessibility of tables</td><td>Moderate Revision</td></tr><tr><td>26</td><td>Header rows/columns</td><td>Moderate Revision</td></tr><tr><td>27</td><td>Slide layout/titles</td><td>Sufficiently Present</td></tr><tr><td>28</td><td>Slide transitions</td><td>Sufficiently Present</td></tr><tr><td>29</td><td>Variety (RSI)</td><td>Sufficiently Present</td></tr><tr><td>30</td><td>Higher order thinking</td><td>Sufficiently Present</td></tr><tr><td>31</td><td>Authentic activities</td><td>Sufficiently Present</td></tr><tr><td>32</td><td>Open educational resources</td><td>Sufficiently Present</td></tr><tr><td>33</td><td>Copyright</td><td>Sufficiently Present</td></tr><tr><td>34</td><td>Text accessibility</td><td>Moderate Revision</td></tr><tr><td>35</td><td>Text equivalents</td><td>Moderate Revision</td></tr><tr><td>36</td><td>Graphics/images</td><td>Sufficiently Present</td></tr><tr><td>37</td><td>Hyperlink text</td><td>Moderate Revision</td></tr><tr><td>38</td><td>Instructor feedback (RSI)</td><td>Minor Revision</td></tr><tr><td>39</td><td>Interaction (RSI)</td><td>Sufficiently Present</td></tr><tr><td>40</td><td>Instructor presence</td><td>Minor Revision</td></tr><tr><td>41</td><td>Class community (RSI)</td><td>Sufficiently Present</td></tr><tr><td>42</td><td>Learner to learner interaction</td><td>Sufficiently Present</td></tr><tr><td>43</td><td>Learner contributions (RSI)</td><td>Sufficiently Present</td></tr><tr><td>44</td><td>Course grading policies</td><td>Sufficiently Present</td></tr><tr><td>45</td><td>Learner assessment</td><td>Sufficiently Present</td></tr><tr><td>46</td><td>Assignment grading criteria</td><td>Sufficiently Present</td></tr><tr><td>47</td><td>Formative assessment</td><td>Sufficiently Present</td></tr><tr><td>48</td><td>Assessment accommodations</td><td>Not reviewed</td></tr><tr><td>49</td><td>Gradebook</td><td>Sufficiently Present</td></tr><tr><td>50</td><td>Course feedback</td><td>Not reviewed</td></tr></tbody></table></section>
+<section id='limits'><h2>What this review couldn't check</h2><ul><li>This is a made-up course used to show what a report looks like.</li></ul></section>
+<p style="color:var(--muted);font-size:12px;margin-top:40px">Generated by course-architect. Checks are this tool's own wording. QM numbers refer to the Quality Matters Higher Education Rubric, 7th ed. (© Quality Matters); this is not an official QM review or certification. OSCQR © SUNY Online, CC BY 4.0. Automated accessibility checks don't establish WCAG conformance.</p>
+</main>
+<script>
+  document.querySelectorAll('.copybtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.parentElement.querySelector('pre').innerText;
+      try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); }
+      catch (e) { b.textContent = 'Select & copy'; }
+    });
+  });
+  var f = document.getElementById('onlyfix');
+  if (f) f.addEventListener('change', function () { document.body.classList.toggle('onlyfix', f.checked); });
+  document.querySelectorAll('nav a').forEach(function (a) { if (!document.querySelector(a.getAttribute('href'))) a.remove(); });
+</script>
+</body>
+</html>

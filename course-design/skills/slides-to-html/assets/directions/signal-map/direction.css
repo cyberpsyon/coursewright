@@ -1,0 +1,60 @@
+/* Direction: SIGNAL MAP (default).
+   Muzli references: SYBIOSME — Halftone & 3D Scrollytelling (pinned scene that transforms as you scroll; halftone reveal);
+   Constellations of Progress (progress as a constellation that lights up); Juice Lab — SentinelX SOC dashboard
+   (dark surface with live teal traffic paths). */
+@property --r{syntax:"<percentage>";inherits:false;initial-value:0%}
+
+/* constellation progress in the top bar (built by direction.js from the scenes) */
+.constellation{list-style:none;display:flex;align-items:center;margin:0 0 0 1rem;padding:0;gap:0}
+.constellation li{display:flex;align-items:center}
+.constellation li + li::before{content:"";width:clamp(8px,2vw,34px);height:1px;background:var(--line-strong);transition:background .4s}
+.constellation li.lit + li.lit::before{background:var(--accent)}
+.constellation a{display:block;width:24px;height:24px;border-radius:50%;position:relative}
+.constellation a::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1.5px solid var(--ink-faint);background:var(--bg);transition:all .4s var(--ease-spring)}
+.constellation li.lit a::after{border-color:var(--accent);background:var(--accent)}
+.constellation a[aria-current="step"]::after{inset:5px;box-shadow:0 0 0 4px var(--accent-soft)}
+@media (max-width:760px){.constellation{display:none}}
+
+/* hero: halftone reveal + live traffic */
+.hero{min-height:calc(100vh - var(--topbar-h));display:flex;align-items:center;overflow:hidden}
+.halftone{position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(circle,var(--accent) 1.1px,transparent 1.7px) 0 0/16px 16px;
+  -webkit-mask:radial-gradient(circle at 72% 45%,#000 0,#000 calc(var(--r) - 25%),transparent var(--r));
+          mask:radial-gradient(circle at 72% 45%,#000 0,#000 calc(var(--r) - 25%),transparent var(--r));
+  animation:halftone 2.2s var(--ease-out) .2s forwards}
+@keyframes halftone{to{--r:70%}}
+[data-theme="light"] .halftone{opacity:.35}
+.traffic{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.traffic path{fill:none;stroke:var(--accent);stroke-width:1.2;opacity:.5;stroke-dasharray:2 14;animation:flow 6s linear infinite}
+.traffic path:nth-child(2){animation-duration:9s;opacity:.3}.traffic path:nth-child(3){animation-duration:7.5s;opacity:.25}
+@keyframes flow{to{stroke-dashoffset:-160}}
+.hero-copy{position:relative}
+.hero h1{font-size:clamp(3rem,7vw,6.2rem);letter-spacing:-.025em;line-height:1;max-width:12ch;animation:up .9s var(--ease-out) both}
+.hero .lead{font-size:1.2rem;color:var(--ink-muted);animation:up .9s .15s var(--ease-out) both}
+.hero .btn{display:inline-block;text-decoration:none;animation:up .9s .3s var(--ease-out) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+/* stage frame + diagram vocabulary (deck CSS adds the per-state rules) */
+.story-stage svg{background:radial-gradient(circle at 50% 50%,var(--accent-soft),transparent 65%),var(--surface);border:1px solid var(--line);border-radius:14px}
+.story-stage svg text{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.story-step h3{font-size:clamp(1.4rem,2.2vw,1.9rem);transition:color .5s}
+.ln{fill:none;stroke:var(--line-strong);stroke-width:2;transition:stroke .5s}
+.ln.is-live{stroke:var(--accent);stroke-dasharray:4 8;animation:flow 1.6s linear infinite}
+.node circle,.node rect{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:2;transition:fill .5s,stroke .5s}
+.node text{fill:var(--ink);font:500 15px var(--font-mono);text-anchor:middle}
+.node text.lab-r{text-anchor:start}
+.node text.sub{fill:var(--ink-muted);font-size:13px}
+.node.threat circle,.node.threat rect{stroke:var(--danger)}
+.node.home circle,.node.home rect{stroke:var(--accent)}
+.packet{fill:var(--accent);transition:transform .9s var(--ease-spring),fill .4s;filter:drop-shadow(0 0 6px var(--accent))}
+.tag{font:600 14px var(--font-mono);text-anchor:middle;opacity:0;transition:opacity .4s}
+
+/* other scenes */
+.scene h2{max-width:20ch}
+.recap{list-style:none;margin:2rem 0;padding:0 0 0 .5rem;position:relative;max-width:860px}
+.recap::before{content:"";position:absolute;left:calc(.5rem + 6px);top:1.4rem;bottom:1.4rem;width:1px;background:var(--accent-line)}
+.recap li{position:relative;display:flex;gap:1.25rem;padding:1rem 0;font-size:1.12rem}
+.recap .dot{flex:none;width:13px;height:13px;margin-top:.45rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.ticket{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:10px;padding:1rem 1.25rem;display:inline-block}
+
+@media (prefers-reduced-motion:reduce){.halftone{--r:70%;animation:none}.traffic path,.ln{animation:none!important}}

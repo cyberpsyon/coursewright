@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+:root{--ground:#f3f3f1;--sheet:#fff;--ink:#141414;--soft:#54544f;--line:#d6d6d0;--brick:#b02f19;--forest:#1b5f3a;--cobalt:#2450cf;--gold:#f2c24e;--wash:#ecece8;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--ground:#161615;--sheet:#20201e;--ink:#f1f1ed;--soft:#b9b9b1;--line:#3c3c38;--brick:#ff9c86;--forest:#86d3a6;--cobalt:#a3b8ff;--gold:#f2c24e;--wash:#2a2a27;--on:#141414}}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main,header{max-width:60rem;margin:auto;padding:0 1.25rem}header{padding-top:3rem}main{padding-bottom:5rem}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 .75rem;max-width:18ch;text-wrap:balance}
+h2{font-size:1.6rem;line-height:1.2;letter-spacing:-.015em;margin:3.25rem 0 .5rem}h3{font-size:1.05rem;margin:0}p{margin:.4rem 0 1rem;max-width:68ch}.soft{color:var(--soft)}
+a{color:var(--cobalt)}:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.weeks{display:flex;gap:3px;align-items:flex-end;height:7rem;margin:2rem 0 .4rem;border-bottom:2px solid var(--ink)}.weeks i{flex:1;background:var(--brick);min-height:3px}.weeks i.next{background:var(--gold)}.weeks i.later{background:var(--forest)}.weeks i.free{background:var(--line)}.weeks i.check{background:var(--cobalt)}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;font-size:.9rem;color:var(--soft);margin:0 0 1rem;padding:0;list-style:none}.key b{display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;vertical-align:-1px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--sheet)}caption{text-align:left;color:var(--soft);font-size:.92rem;padding-bottom:.4rem}th,td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink);font-size:.92rem}td ul{margin:0;padding-left:1.1rem}tbody th{font-weight:600}
+details{background:var(--sheet);border-bottom:1px solid var(--line)}details:first-of-type{border-top:2px solid var(--ink)}summary{padding:.85rem .75rem;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem}summary h3{grid-column:1}summary span{color:var(--soft);font-size:.92rem}summary .n{grid-column:2;grid-row:1;color:var(--ink)}.in{padding:0 .75rem 1.25rem}
+h4{font-size:.98rem;margin:1.1rem 0 .3rem}.in ul{margin:.2rem 0;padding-left:1.2rem}.in li{margin:.3rem 0}
+.tag{font-weight:650}.first{color:var(--brick)}.next{color:var(--ink)}.later{color:var(--forest)}
+button{font:inherit;font-weight:600;background:var(--ink);color:var(--ground);border:0;border-radius:4px;padding:.5rem .9rem;min-height:2.6rem;cursor:pointer}button.small{padding:.2rem .6rem;min-height:1.9rem;font-size:.88rem;background:var(--wash);color:var(--ink);border:1px solid var(--soft)}
+pre{background:var(--wash);padding:.8rem;overflow:auto;max-height:16rem;font-size:.82rem;white-space:pre-wrap;word-break:break-word}
+label.done{display:inline-flex;gap:.6rem;align-items:flex-start;padding:.2rem 0}input[type=checkbox]{flex:none;margin:.2rem 0 0;width:1.2rem;height:1.2rem;accent-color:var(--forest)}
+.note{background:var(--wash);padding:.8rem 1rem;max-width:none}@media(max-width:700px){table.wide{min-width:44rem}th,td{padding:.6rem .5rem}}@media print{details>*{display:block!important}button{display:none}}
+</style>
+</head>
+<body>
+<header><h1>{{headline}}</h1>{{intro}}{{strip}}</header>
+<main>{{body}}</main>
+<div id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+(()=>{const K={{storage_key}},say=t=>document.getElementById("say").textContent=t;let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const boxes=[...document.querySelectorAll("input[data-id]")],out=document.getElementById("progress");
+const show=()=>{const n=new Set(boxes.map(b=>b.dataset.id)),d=[...n].filter(x=>st[x]).length;out.textContent=`${d} of ${n.size} done`};
+boxes.forEach(b=>{b.checked=!!st[b.dataset.id];b.addEventListener("change",()=>{st[b.dataset.id]=b.checked;boxes.filter(x=>x.dataset.id===b.dataset.id).forEach(x=>x.checked=b.checked);try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}show()})});show();
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-copy]");if(!b)return;const s=document.getElementById(b.dataset.copy),t=b.dataset.copy==="record"?s.textContent.trim()+" Progress: "+out.textContent+".":s.textContent;
+try{await navigator.clipboard.writeText(t)}catch(x){const r=document.createRange();const d=s.closest("details.html");if(d)d.open=true;r.selectNodeContents(s);const q=getSelection();q.removeAllRanges();q.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(y){}if(!ok){say("Text selected. Press Control or Command and C");b.textContent="Selected. Press Ctrl+C";return}}
+const o=b.dataset.label||(b.dataset.label=b.textContent);b.textContent="Copied";say("Copied");setTimeout(()=>b.textContent=o,1600)})})();
+</script>
+</body>
+</html>
